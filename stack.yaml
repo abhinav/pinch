@@ -3,6 +3,7 @@ compiler: ghc-9.2.1
 
 packages:
 - .
+- pinch-core
 - bench/pinch-bench
 - examples/keyvalue
 

@@ -9,7 +9,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        ghc: ['8.4.4', '8.6.5', '8.8.4', '8.10.7', '9.0.1', '9.2.8', '9.4.8', '9.6.6', '9.8.2', '9.10.1']
+        ghc: ['8.4.4', '8.6.5', '8.8.4', '8.10.7', '9.0.1', '9.2.8', '9.4.8', '9.6.6', '9.8.2', '9.10.1', '9.12.2', '9.14.1']
         os: [ubuntu-latest]
       fail-fast: false
     name: GHC ${{ matrix.ghc }}
@@ -20,4 +20,4 @@ jobs:
         with:
           cabal-version: latest
           ghc-version: ${{ matrix.ghc }}
-      - run: cabal v2-test
+      - run: cabal v2-test all
