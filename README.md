@@ -1,10 +1,10 @@
 
 [![build]](https://github.com/abhinav/pinch)
 
-`pinch` aims to provide an alternative implementation of Apache Thrift for
-Haskell. The `pinch` library itself acts only as a serialization library. Types
-specify their Thrift encoding by defining instances of the `Pinchable`
-typeclass, which may be done by hand or automatically with the use of Generics.
+`pinch` provides Apache Thrift serialization, RPC, and network transports for Haskell.
+Use `pinch-core` if you only need serialization.
+Both packages expose `Pinch`, where types specify their Thrift encoding by defining
+instances of `Pinchable` by hand or deriving them with `Generic`.
 
   [build]: https://github.com/abhinav/pinch/workflows/build/badge.svg
 
@@ -25,7 +25,7 @@ cabal update
 cabal test all
 ```
 
-After editing `package.yaml`, run `hpack` to regenerate `pinch.cabal`.
+Run `hpack` to regenerate `pinch.cabal` or `hpack pinch-core/package.yaml` to regenerate `pinch-core/pinch-core.cabal`.
 
 Overview
 --------

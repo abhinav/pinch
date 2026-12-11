@@ -1,4 +1,6 @@
-packages: .
+packages:
+  .
+  pinch-core
 
 optional-packages:
   bench/pinch-bench

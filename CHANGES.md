@@ -1,3 +1,9 @@
+0.5.3.0 (Unreleased)
+=====================
+
+- Introduce `pinch-core` for Thrift serialization without network dependencies.
+  `pinch` re-exports the moved modules under their existing names.
+
 0.5.2.0 (2024-01-08)
 ====================
 

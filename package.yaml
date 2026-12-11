@@ -1,6 +1,6 @@
 ---
 name: pinch
-version: 0.5.2.0
+version: 0.5.3.0
 github: abhinav/pinch
 license: BSD3
 author: Abhinav Gupta
@@ -9,21 +9,26 @@ category: Development
 synopsis: An alternative implementation of Thrift for Haskell.
 description: |
   This library provides machinery for types to specify how they can be
-  serialized and deserialized into/from Thrift payloads. It makes no
-  assumptions on how these payloads are sent or received and performs no code
-  generation. Types may specify how to be serialized and deserialized by
-  defining instances of the @Pinchable@ typeclass by hand, with
-  automatically derived instances by using generics or by using the pinch-gen code
-  generator. Check the documentation in the "Pinch" module for more information.
+  serialized and deserialized into/from Thrift payloads, along with Thrift RPC
+  client, server, and network transport support. Types may specify how to be
+  serialized and deserialized by defining instances of the @Pinchable@
+  typeclass by hand, with automatically derived instances by using generics or
+  by using the pinch-gen code generator. Check the documentation in the "Pinch"
+  module for more information.
+
+  If you only need serialization without networking or RPC dependencies, use
+  the @pinch-core@ package directly.
 
   /What is Thrift?/ Apache Thrift provides an interface description language,
   a set of communication protocols, and a code generator and libraries for
   various programming languages to interact with the generated code. Pinch
   aims to provide an alternative implementation of Thrift for Haskell.
 
-extra-source-files:
+extra-doc-files:
   - README.md
   - CHANGES.md
+
+extra-source-files:
   - bench/pinch-bench/*.hs
   - bench/pinch-bench/*.cabal
   - examples/keyvalue/*.hs
@@ -38,46 +43,41 @@ dependencies:
   - base >= 4.7 && < 5
   - bytestring >= 0.10 && < 0.13
   - cereal >= 0.5.8.1 && < 0.6
-  - containers >= 0.5 && < 0.9
   - network >= 3.1.2.0 && < 3.3
   - text >= 1.2 && < 2.2
-  - unordered-containers >= 0.2 && < 0.3
-  - vector >= 0.10 && < 0.14
-  - semigroups >= 0.18 && < 0.21
-
-build-tools:
-  - hspec-discover >= 2.1
+  - unordered-containers == 0.2.*
 
 library:
   source-dirs: src
   exposed-modules:
-    - Pinch
     - Pinch.Client
-    - Pinch.Internal.Builder
     - Pinch.Internal.Exception
+    - Pinch.Internal.RPC
+    - Pinch.Server
+    - Pinch.Transport
+    - Pinch.Transport.Builder
+  reexported-modules:
+    - Pinch
+    - Pinch.Internal.Builder
     - Pinch.Internal.FoldList
     - Pinch.Internal.Generic
     - Pinch.Internal.Message
     - Pinch.Internal.Pinchable
-    - Pinch.Internal.RPC
     - Pinch.Internal.TType
     - Pinch.Internal.Value
     - Pinch.Protocol
     - Pinch.Protocol.Binary
     - Pinch.Protocol.Compact
-    - Pinch.Server
-    - Pinch.Transport
-    - Pinch.Transport.Builder
   dependencies:
-    - array >= 0.5
-    - deepseq >= 1.3 && < 1.6
-    - ghc-prim
     - hashable >= 1.2 && < 1.6
+    - pinch-core >= 0.1.0.0 && < 0.2
 
 tests:
   pinch-spec:
     main: Spec.hs
     source-dirs: tests
+    build-tools:
+      - hspec-discover >= 2.1
     dependencies:
       - async >= 2.2.2 && < 2.3
       - hspec >= 2.0
