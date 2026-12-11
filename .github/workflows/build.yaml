@@ -4,20 +4,24 @@ on:
     branches: master
 
 name: build
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        ghc: ['8.4.4', '8.6.5', '8.8.4', '8.10.7', '9.0.1', '9.2.8', '9.4.8', '9.6.6', '9.8.2', '9.10.1', '9.12.2', '9.14.1']
-        os: [ubuntu-latest]
+        shell: [ghc9103, ghc9124, ghc9142]
       fail-fast: false
-    name: GHC ${{ matrix.ghc }}
+    name: ${{ matrix.shell }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Setup Haskell
-        uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d # v2
+      - uses: actions/checkout@v6.1.0
+      - uses: DeterminateSystems/determinate-nix-action@v3.25.0
+      - uses: nix-community/cache-nix-action@v7.0.2
         with:
-          cabal-version: latest
-          ghc-version: ${{ matrix.ghc }}
-      - run: cabal v2-test all
+          primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ matrix.shell }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+      - run: |
+          nix develop '.#${{ matrix.shell }}' --command bash -ec '
+            cabal update
+            cabal test all
+          '

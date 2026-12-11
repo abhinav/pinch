@@ -13,6 +13,20 @@ Haddock documentation for this package is avilable on [Hackage] and [here].
   [Hackage]: http://hackage.haskell.org/package/pinch
   [here]: http://abhinavg.net/pinch/
 
+Development
+-----------
+
+Run `nix develop` for the default GHC shell or `nix develop .#ghc9142` to select another compiler.
+Run `nix flake show` to list the available shells.
+Each shell includes Cabal and hpack.
+
+```sh
+cabal update
+cabal test all
+```
+
+After editing `package.yaml`, run `hpack` to regenerate `pinch.cabal`.
+
 Overview
 --------
 

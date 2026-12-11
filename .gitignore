@@ -2,6 +2,7 @@
 *.hi
 *.o
 dist
+dist-newstyle/
 cabal.sandbox.config
 .cabal-sandbox
 gh-pages
