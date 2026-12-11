@@ -1,0 +1,5 @@
+packages: .
+
+optional-packages:
+  bench/pinch-bench
+  examples/keyvalue
