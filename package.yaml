@@ -24,9 +24,11 @@ description: |
   various programming languages to interact with the generated code. Pinch
   aims to provide an alternative implementation of Thrift for Haskell.
 
-extra-source-files:
+extra-doc-files:
   - README.md
   - CHANGES.md
+
+extra-source-files:
   - bench/pinch-bench/*.hs
   - bench/pinch-bench/*.cabal
   - examples/keyvalue/*.hs
@@ -42,7 +44,6 @@ dependencies:
   - bytestring >= 0.10 && < 0.13
   - cereal >= 0.5.8.1 && < 0.6
   - network >= 3.1.2.0 && < 3.3
-  - pinch-core >= 0.1.0.0 && < 0.2
   - text >= 1.2 && < 2.2
   - unordered-containers == 0.2.*
 
@@ -69,6 +70,7 @@ library:
     - Pinch.Protocol.Compact
   dependencies:
     - hashable >= 1.2 && < 1.6
+    - pinch-core >= 0.1.0.0 && < 0.2
 
 tests:
   pinch-spec:

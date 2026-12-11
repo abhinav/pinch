@@ -33,8 +33,6 @@ build-type:     Simple
 tested-with:
     GHC == 9.10.3, GHC == 9.12.4, GHC == 9.14.2
 extra-source-files:
-    README.md
-    CHANGES.md
     bench/pinch-bench/Bench.hs
     bench/pinch-bench/pinch-bench.cabal
     examples/keyvalue/Client.hs
@@ -43,6 +41,9 @@ extra-source-files:
     examples/keyvalue/Types.hs
     examples/keyvalue/keyvalue.cabal
     examples/keyvalue/keyvalue.thrift
+extra-doc-files:
+    README.md
+    CHANGES.md
 
 source-repository head
   type: git
@@ -107,7 +108,6 @@ test-suite pinch-spec
     , network >=3.1.2.0 && <3.3
     , network-run >=0.2.4 && <0.6
     , pinch
-    , pinch-core >=0.1.0.0 && <0.2
     , text >=1.2 && <2.2
     , unordered-containers ==0.2.*
   default-language: Haskell2010
