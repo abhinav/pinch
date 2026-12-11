@@ -16,10 +16,12 @@ jobs:
     name: ${{ matrix.shell }}
     steps:
       - uses: actions/checkout@v6.1.0
-      - uses: DeterminateSystems/determinate-nix-action@v3.25.0
+      # cache-nix-action v7 cannot restore the Nix 3.25 store database.
+      # https://github.com/nix-community/cache-nix-action/issues/372
+      - uses: DeterminateSystems/determinate-nix-action@v3.24.5
       - uses: nix-community/cache-nix-action@v7.0.2
         with:
-          primary-key: nix-${{ runner.os }}-${{ runner.arch }}-${{ matrix.shell }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          primary-key: nix-db9-${{ runner.os }}-${{ runner.arch }}-${{ matrix.shell }}-${{ hashFiles('flake.nix', 'flake.lock') }}
       - run: |
           nix develop '.#${{ matrix.shell }}' --command bash -ec '
             cabal update
