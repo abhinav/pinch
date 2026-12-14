@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
     name: ${{ matrix.shell }}
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       # cache-nix-action v7 cannot restore the Nix 3.25 store database.
       # https://github.com/nix-community/cache-nix-action/issues/372
       - uses: DeterminateSystems/determinate-nix-action@v3.24.5
